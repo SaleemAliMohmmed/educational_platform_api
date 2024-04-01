@@ -4,9 +4,10 @@
         "title": "Educational Platform",
         "version": "1.0"
     },
-    "host": "api.server.test",
+    "host": "127.0.0.1:8000",
     "basePath": "/",
     "schemes": [
+        "http",
         "https"
     ],
     "paths": {

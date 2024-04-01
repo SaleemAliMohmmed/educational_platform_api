@@ -14,6 +14,11 @@ class CountryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    //  public function __construct() {
+    //       $this->middleware('auth:sanctum')->except(['index', 'show']);
+    //   } 
+    
     public function index()
     {
         $countries = Country::all()->map(function ($country) {
@@ -21,7 +26,6 @@ class CountryController extends Controller
                 'id' => $country->id,
                 'name' => $country->name,
                 'flag_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
-                // Add other fields as needed
             ];
         });
 

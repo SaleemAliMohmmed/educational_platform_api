@@ -30,8 +30,6 @@ class Country extends Model implements HasMedia
 
                 // ->withManipulations(['orientation' => 'correct']);
 
-
-
                 $this
                     ->addMediaConversion('thumb')
                     ->width(168)

@@ -39,7 +39,8 @@ class AuthController extends Controller
         $validator = Validator::make($request->all(), [
            'name'=>'required',
            'email'=>'required|email|unique:users',
-           'password'=>'required|min:6|confirmed'
+           'password'=>'required|min:6|confirmed',
+            'phone'=>'required|'
         ],[
           'name.required'=>'Name field  cannot be empty!',  
           'email.required'=>'Please provide your Email address!',
@@ -49,6 +50,7 @@ class AuthController extends Controller
           'password.min'=>'Your password must have at least six characters!',
           'password.confirmed'=>"Passwords don't match!"
         ]);
+        // return $request;
       $user=User::create(array_merge($request->except('token'),['password'=>bcrypt($request->password)]));
       $token=$user->createToken('main')->plainTextToken;
       
