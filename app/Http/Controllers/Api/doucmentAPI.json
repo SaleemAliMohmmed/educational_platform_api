@@ -81,6 +81,7 @@
                 }
             }
         },
+        
         "/api/countries/{id}": {
             "get": {
                 "summary": "View a specific country",
@@ -191,6 +192,235 @@
                 }
             }
         },
+        "/api/universities": {
+            "get": {
+                "summary": "Get all universities",
+                "responses": {
+                    "200": {
+                        "description": "List of universities",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "universities": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer"
+                                            },
+                                            "university_name": {
+                                                "type": "string"
+                                            },
+                                            "country": {
+                                                "type": "string"
+                                            },
+                                            "city": {
+                                                "type": "string"
+                                            },
+                                            "foundation_date": {
+                                                "type": "string",
+                                                "format": "date"
+                                            },
+                                            "website": {
+                                                "type": "string"
+                                            },
+                                            "logo_url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new university",
+                "parameters": [
+                    {
+                        "name": "university_name",
+                        "in": "formData",
+                        "description": "University name",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "formData",
+                        "description": "ID of the country where the university is located",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "city",
+                        "in": "formData",
+                        "description": "City where the university is located",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "foundation_date",
+                        "in": "formData",
+                        "description": "Date when the university was founded",
+                        "required": false,
+                        "type": "string",
+                        "format": "date"
+                    },
+                    {
+                        "name": "website",
+                        "in": "formData",
+                        "description": "University website URL",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "logo",
+                        "in": "formData",
+                        "description": "University logo image file",
+                        "required": false,
+                        "type": "file"
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "University created successfully"
+                    }
+                }
+            }
+        },
+        "/api/universities/{id}": {
+            "get": {
+                "summary": "Get university details by ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "University ID",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "University details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "university": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer"
+                                        },
+                                        "university_name": {
+                                            "type": "string"
+                                        },
+                                        "country": {
+                                            "type": "string"
+                                        },
+                                        "city": {
+                                            "type": "string"
+                                        },
+                                        "foundation_date": {
+                                            "type": "string",
+                                            "format": "date"
+                                        },
+                                        "website": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "logo_url": {
+                                    "type": "string",
+                                    "format": "uri"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update university details by ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "University ID",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "university_name",
+                        "in": "formData",
+                        "description": "University name",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "formData",
+                        "description": "ID of the country where the university is located",
+                        "required": false,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "city",
+                        "in": "formData",
+                        "description": "City where the university is located",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "foundation_date",
+                        "in": "formData",
+                        "description": "Date when the university was founded",
+                        "required": false,
+                        "type": "string",
+                        "format": "date"
+                    },
+                    {
+                        "name": "website",
+                        "in": "formData",
+                        "description": "University website URL",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "logo",
+                        "in": "formData",
+                        "description": "University logo image file",
+                        "required": false,
+                        "type": "file"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "University updated successfully"
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete university by ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "University ID",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "University deleted successfully"
+                    }
+                }
+            }
+        }
+        ,
         "/api/faculties": {
             "get": {
                 "summary": "List all faculties",
