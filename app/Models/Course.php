@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Models;
+
+use Spatie\MediaLibrary\HasMedia;
+use Illuminate\Database\Eloquent\Model;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+
+class Course extends Model implements HasMedia
+{
+    use HasFactory ,InteractsWithMedia;
+    protected $fillable = [
+        'course_name',
+        'department_id',
+        'instructor_name',
+        'credits',
+        'syllabus',
+    ];
+
+    // Define relationships here
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
+    public function registerMediaCollections(): void
+    {
+        // user image
+        $this
+            ->addMediaCollection('cour')
+            ->registerMediaConversions(function (Media $media) {
+                $this
+                    ->addMediaConversion('cour')
+                    ->width(450)
+                    ->height(450)
+                    ->quality(80);
+                // ->nonOptimized()
+                // ->orientation();
+                // ->withManipulations(['orientation' => 'correct']);
+
+
+
+                $this
+                    ->addMediaConversion('cour')
+                    ->width(168)
+                    ->height(168)
+                    // ->nonOptimized()
+                    ->sharpen(10);
+                // ->orientation();
+
+
+                $this
+                    ->addMediaConversion('placeholder')
+                    ->width(16)
+                    ->height(16)
+                    // ->nonOptimized()
+                    // ->orientation()
+                    ->blur(8);
+            });
+    }
+    public function setCour($file)
+    {
+        $this->addMedia($file)
+            ->usingName(str($this->name)->slug())
+            ->toMediaCollection('cour');
+    }
+    function getCourUrl()
+    {
+        return $this->getFirstMedia('cour')?->getUrl('cour');
+    }
+
+    function getCourThumbUrl()
+    {
+        return $this->getFirstMedia('cour')?->getUrl('thumb');
+    }
+
+}
