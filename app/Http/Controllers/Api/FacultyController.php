@@ -101,11 +101,9 @@ class FacultyController extends Controller
         ]);
 
 
-        if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 400);
-        }
+      
 
-        $faculty->update($request->all());
+        $faculty->update($validator->validated());
 
         if ($request->hasFile('image')) {
             $faculty->clearMediaCollection('faculty');
