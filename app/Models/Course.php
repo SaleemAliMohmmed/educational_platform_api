@@ -17,6 +17,8 @@ class Course extends Model implements HasMedia
         'instructor_name',
         'credits',
         'syllabus',
+        'paid',
+        'price'
     ];
 
     // Define relationships here

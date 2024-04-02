@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('university_name');
             $table->foreignId('country_id')->constrained()->onDelete('cascade');
             $table->string('city')->nullable();
-            $table->date('foundation_date')->nullable();
+            $table->string('foundation_date')->nullable();
             $table->string('website')->nullable();
             $table->timestamps();
         });

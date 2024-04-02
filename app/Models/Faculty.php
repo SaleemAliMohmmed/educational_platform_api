@@ -14,7 +14,6 @@ class Faculty extends Model implements HasMedia
     protected $fillable = [
         'faculty_name',
         'university_id',
-        'dean_name',
         'year_established',
         'contact_email',
     ];

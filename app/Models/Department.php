@@ -14,7 +14,6 @@ class Department extends Model implements HasMedia
     protected $fillable = [
         'department_name',
         'faculty_id',
-        'department_head',
         'description',
     ];
 

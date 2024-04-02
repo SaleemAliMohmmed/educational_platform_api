@@ -82,20 +82,15 @@ class FacultyController extends Controller
         $validator = Validator::make($request->all(), [
             'faculty_name' => 'required|string',
             'university_id' => 'required|integer',
-            'dean_name' => 'required|string',
-            'year_established' => 'required|date',
-            'contact_email' => 'required|email',
+            'year_established' => 'sometimes|date',
+            'contact_email' => 'sometimes|email',
             'image' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
             'faculty_name.required' => 'اسم الكلية مطلوب.',
             'faculty_name.string' => 'يجب أن يكون اسم الكلية نصًا.',
             'university_id.required' => 'معرف الجامعة مطلوب.',
             'university_id.integer' => 'يجب أن يكون معرف الجامعة عددًا صحيحًا.',
-            'dean_name.required' => 'اسم العميد مطلوب.',
-            'dean_name.string' => 'يجب أن يكون اسم العميد نصًا.',
-            'year_established.required' => 'تاريخ التأسيس مطلوب.',
             'year_established.date' => 'يجب أن يكون تاريخ التأسيس تاريخًا صالحًا.',
-            'contact_email.required' => 'البريد الإلكتروني مطلوب.',
             'contact_email.email' => 'يجب أن يكون البريد الإلكتروني صالحًا.',
             'image.image' => 'يجب أن يكون الملف صورة.',
             'image.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
