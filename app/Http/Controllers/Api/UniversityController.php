@@ -125,7 +125,7 @@ class UniversityController extends Controller
         $university = University::findOrFail($id);
 
         // Update university data
-        $university->update($validator);
+        $university->update($validator->validated());
 
         // Handle logo update
         if ($request->hasFile('logo')) {
