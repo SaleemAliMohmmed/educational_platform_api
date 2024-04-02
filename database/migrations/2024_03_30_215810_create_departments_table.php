@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('department_name');
             $table->foreignId('faculty_id')->constrained()->onDelete('cascade');
-            $table->string('department_head')->nullable();
             $table->text('description')->nullable();
             $table->timestamps();
         });

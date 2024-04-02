@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('instructor_name');
             $table->integer('credits')->nullable();
             $table->text('syllabus')->nullable();
+            $table->boolean("paid")->default(false);
+            $table->string('price')->nullable();
             $table->timestamps();
         });
     }
