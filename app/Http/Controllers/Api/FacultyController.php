@@ -57,7 +57,7 @@ class FacultyController extends Controller
     public function show(string $id)
     {
         $faculty = Faculty::findOrFail($id);
-        return response()->json(['faculty' => $faculty, 'image_url' => $faculty->getFacultyUrl()], 200);
+        return response()->json(['faculty' => $faculty, 'university_id'=> $faculty->university_id,'image_url' => $faculty->getFacultyUrl()], 200);
     }
 
     /**

@@ -73,7 +73,8 @@ class UniversityController extends Controller
     {
         $university = University::findOrFail($id);
         $universityData = [
-            'university' => $university,
+            'university_name' => $university,
+            'country_id' => $university->country_id,
             'logo_url' => $university->getLogoUrl(),
         ];
         return response()->json($universityData, 200);

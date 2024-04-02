@@ -55,7 +55,8 @@ class CourseController extends Controller
     {
         $course = Course::findOrFail($id);
 
-        return response()->json(['course' => $course, 'image_url' => $course->getCourUrl()], 200);
+        return response()->json(['course' => $course,
+            'department_id' => $course->department_id,'image_url' => $course->getCourUrl()], 200);
     }
 
     /**

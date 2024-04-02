@@ -46,6 +46,7 @@ class DepartmentController extends Controller
 
         return response()->json([
             'department' => $department,
+            'faculty_id'=>$department->faculty_id,
             'image_url' => $imageUrl,
         ], 200);
     }
