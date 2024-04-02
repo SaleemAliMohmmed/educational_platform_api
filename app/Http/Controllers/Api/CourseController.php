@@ -13,11 +13,12 @@ class CourseController extends Controller
      */
     public function index()
     {
-        $courses = Course::all();
+        $courses = Course::with('department')->all();
 
         $coursesWithImageUrls = $courses->map(function ($course) {
             return [
                 'course' => $course,
+                'department_id'=> $course->department_id,
                 'image_url' => $course->getCourUrl(),
             ];
         });

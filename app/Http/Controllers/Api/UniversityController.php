@@ -21,6 +21,7 @@ class UniversityController extends Controller
                 'id' => $university->id,
                 'university_name' => $university->university_name,
                 'country' => $university->country->name,
+                'country_id'=>$universities->country_id,
                 'city' => $university->city,
                 'foundation_date' => $university->foundation_date,
                 'website' => $university->website,

@@ -10,9 +10,10 @@ class DepartmentController extends Controller
 {
     public function index()
     {
-        $departments = Department::all()->map(function ($department) {
+        $departments = Department::with('faculty')->all()->map(function ($department) {
             return [
                 'department' => $department,
+                'faculty_id'=> $department->faculty_id,
                 'image_url' => $department->getDeptUrl()
             ];
         });

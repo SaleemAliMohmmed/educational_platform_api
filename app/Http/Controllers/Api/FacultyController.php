@@ -14,9 +14,10 @@ class FacultyController extends Controller
      */
     public function index()
     {
-        $faculties = Faculty::all()->map(function ($faculty) {
+        $faculties = Faculty::with('university')->all()->map(function ($faculty) {
             return [
                 'faculty' => $faculty,
+                'university'=> $faculty->university_id,
                 'image_url' => $faculty->getFacultyUrl()
             ];
         });
