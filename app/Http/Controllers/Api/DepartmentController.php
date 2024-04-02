@@ -12,8 +12,11 @@ class DepartmentController extends Controller
     {
         $departments = Department::with('faculty')->get()->map(function ($department) {
             return [
-                'department' => $department,
+                "department_id"=> $department->id,
+                "department_name" => $department->department_name,
+                 "description"=>$department->description,
                 'faculty_id'=> $department->faculty_id,
+                "faculty_name" => $department->faculty->faculty_name,
                 'image_url' => $department->getDeptUrl()
             ];
         });

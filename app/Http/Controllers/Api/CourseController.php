@@ -17,11 +17,19 @@ class CourseController extends Controller
 
         $coursesWithImageUrls = $courses->map(function ($course) {
             return [
-                'course' => $course,
-                'department_id'=> $course->department_id,
+                'couser_id'=> $course->id,
+                'course_name' => $course->course_name,
+                'department_id' => $course->department_id,
+                'department_name'=> $course->department->department_name,
+                'instructor_name' => $course->instructor_name,
+                'credits' => $course->credits,
+                'syllabus' => $course->syllabus,
+                'paid' => $course->paid,
+                'price' => $course->price,
                 'image_url' => $course->getCourUrl(),
             ];
         });
+
 
         return response()->json(['courses' => $coursesWithImageUrls], 200);
     }

@@ -19,9 +19,9 @@ class UniversityController extends Controller
         $universitiesData = [];
         foreach ($universities as $university) {
             $universitiesData[] = [
-                'id' => $university->id,
+                'university_id' => $university->id,
                 'university_name' => $university->university_name,
-                'country' => $university->country->name,
+                'country_name' => $university->country->name,
                 'country_id'=> $university->country_id,
                 'city' => $university->city,
                 'foundation_date' => $university->foundation_date,

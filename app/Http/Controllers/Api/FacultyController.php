@@ -16,8 +16,12 @@ class FacultyController extends Controller
     {
         $faculties = Faculty::with('university')->get()->map(function ($faculty) {
             return [
-                'faculty' => $faculty,
-                'university'=> $faculty->university_id,
+                "faculty_id"=> $faculty->id,
+                "faculty_name" => $faculty->faculty_name,
+                "year_established" => $faculty->year_established,
+                "contact_email" => $faculty->contact_email,
+                'university_id'=> $faculty->university_id,
+                'university_name'=> $faculty->university->university_name,
                 'image_url' => $faculty->getFacultyUrl()
             ];
         });
@@ -57,7 +61,7 @@ class FacultyController extends Controller
         $faculty = Faculty::create($request->all());
 
         if ($request->hasFile('image')) {
-            $faculty->setImage($request->file('image'));
+            $faculty->setFaculty($request->file('image'));
         }
 
         return response()->json(['faculty' => $faculty], 201);
