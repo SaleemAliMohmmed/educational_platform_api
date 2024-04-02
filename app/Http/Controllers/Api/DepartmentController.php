@@ -28,7 +28,16 @@ class DepartmentController extends Controller
             'faculty_id' => 'required|integer',
             'department_head' => 'nullable|string',
             'description' => 'nullable|string',
-            'dept' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'dept' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
+        ], [
+            'department_name.required' => 'اسم القسم مطلوب.',
+            'department_name.string' => 'يجب أن يكون اسم القسم نصًا.',
+            'faculty_id.required' => 'معرف الكلية مطلوب.',
+            'faculty_id.integer' => 'يجب أن يكون معرف الكلية عددًا صحيحًا.',
+            'department_head.string' => 'يجب أن يكون رئيس القسم نصًا.',
+            'description.string' => 'يجب أن تكون الوصف نصًا.',
+            'dept.image' => 'يجب أن يكون الملف صورة.',
+            'dept.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
         $department = Department::create($request->all());
@@ -60,6 +69,16 @@ class DepartmentController extends Controller
             'department_head' => 'required|string',
             'description' => 'nullable|string',
             'dept' => 'nullable|image|max:2048', // Adjust the max file size as needed
+        ], [
+            'department_name.required' => 'اسم القسم مطلوب.',
+            'department_name.string' => 'يجب أن يكون اسم القسم نصًا.',
+            'faculty_id.required' => 'معرف الكلية مطلوب.',
+            'faculty_id.integer' => 'يجب أن يكون معرف الكلية عددًا صحيحًا.',
+            'department_head.required' => 'اسم رئيس القسم مطلوب.',
+            'department_head.string' => 'يجب أن يكون رئيس القسم نصًا.',
+            'description.string' => 'يجب أن يكون الوصف نصًا.',
+            'dept.image' => 'يجب أن يكون الملف صورة.',
+            'dept.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
         $department = Department::findOrFail($id);

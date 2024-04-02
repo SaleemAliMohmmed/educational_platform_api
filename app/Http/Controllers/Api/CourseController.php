@@ -37,8 +37,20 @@ class CourseController extends Controller
             'instructor_name' => 'nullable|string',
             'credits' => 'required|integer',
             'syllabus' => 'nullable|string',
-            'cour' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'cour' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
+        ], [
+            'course_name.required' => 'اسم الدورة مطلوب.',
+            'course_name.string' => 'يجب أن يكون اسم الدورة نصًا.',
+            'department_id.required' => 'معرف القسم مطلوب.',
+            'department_id.integer' => 'يجب أن يكون معرف القسم عددًا صحيحًا.',
+            'instructor_name.string' => 'يجب أن يكون اسم المدرب نصًا.',
+            'credits.required' => 'عدد الساعات مطلوب.',
+            'credits.integer' => 'يجب أن يكون عدد الساعات عددًا صحيحًا.',
+            'syllabus.string' => 'يجب أن يكون المنهج نصًا.',
+            'cour.image' => 'يجب أن يكون الملف صورة.',
+            'cour.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
+
 
         $course = Course::create($request->all());
 
@@ -73,8 +85,21 @@ class CourseController extends Controller
             'instructor_name' => 'required|string',
             'credits' => 'required|integer',
             'syllabus' => 'nullable|string',
-            'cour' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'cour' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
+        ], [
+            'course_name.required' => 'اسم الدورة مطلوب.',
+            'course_name.string' => 'يجب أن يكون اسم الدورة نصًا.',
+            'department_id.required' => 'معرف القسم مطلوب.',
+            'department_id.integer' => 'يجب أن يكون معرف القسم عددًا صحيحًا.',
+            'instructor_name.required' => 'اسم المدرب مطلوب.',
+            'instructor_name.string' => 'يجب أن يكون اسم المدرب نصًا.',
+            'credits.required' => 'عدد الساعات مطلوب.',
+            'credits.integer' => 'يجب أن يكون عدد الساعات عددًا صحيحًا.',
+            'syllabus.string' => 'يجب أن يكون المنهج نصًا.',
+            'cour.image' => 'يجب أن يكون الملف صورة.',
+            'cour.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
+
 
         $course->update($request->all());
 

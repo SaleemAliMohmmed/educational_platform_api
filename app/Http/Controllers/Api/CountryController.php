@@ -44,7 +44,15 @@ class CountryController extends Controller
         $request->validate([
             'name' => 'required|string|unique:countries,name',
             'flag' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+        ], [
+            'name.required' => 'الاسم مطلوب.',
+            'name.string' => 'يجب أن يكون الاسم نصًا.',
+            'name.unique' => 'الاسم موجود بالفعل.',
+            'flag.image' => 'يجب أن يكون الملف من نوع صورة.',
+            'flag.mimes' => 'يجب أن يكون الملف من نوع JPEG أو PNG أو JPG أو GIF.',
+            'flag.max' => 'حجم الملف يجب أن لا يتجاوز 2048 كيلوبايت.',
         ]);
+
 
         $country = new Country;
         $country->name = $request->input('name');
@@ -95,8 +103,13 @@ class CountryController extends Controller
         $country = Country::findOrFail($id);
 
         $request->validate([
-            'name' => 'required|string|unique:countries,name,' ,
+            'name' => 'required|string|unique:countries,name',
+        ], [
+            'name.required' => 'الاسم مطلوب.',
+            'name.string' => 'يجب أن يكون الاسم نصًا.',
+            'name.unique' => 'الاسم موجود بالفعل.',
         ]);
+
             // return response()->json($request, 200);
         $country->update($request->all());
         $updatedCountry = [
