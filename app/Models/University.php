@@ -64,11 +64,11 @@ class University extends Model implements HasMedia
     {
         $this->addMedia($file)
             ->usingName(str($this->university_name)->slug())
-            ->toMediaCollection('logo');
+            ->toMediaCollection('thumb');
     }
     function getLogoUrl()
     {
-        return $this->getFirstMedia('logo')?->getUrl('logo');
+        return $this->getFirstMedia('logo')?->getUrl('thumb');
     }
 
     function getLogoThumbUrl()

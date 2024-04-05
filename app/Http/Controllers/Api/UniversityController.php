@@ -72,6 +72,8 @@ class UniversityController extends Controller
         ]);
 
         // Handle logo upload
+        // $university->addMedia(storage_path('tmp/' . $request->input('image_url')))->toMediaCollection('thumbnail');
+
         if ($request->hasFile('image_url')) {
             $logoFile = $request->file('image_url');
             $university->clearMediaCollection('logo'); // Clear existing media (if any)

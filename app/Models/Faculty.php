@@ -62,11 +62,11 @@ class Faculty extends Model implements HasMedia
     {
         $this->addMedia($file)
             ->usingName(str($this->faculty_name)->slug())
-            ->toMediaCollection('faculty');
+            ->toMediaCollection('thumb');
     }
     function getFacultyUrl()
     {
-        return $this->getFirstMedia('faculty')?->getUrl('faculty');
+        return $this->getFirstMedia('faculty')?->getUrl('thumb');
     }
 
     function getFacultyThumbUrl()

@@ -52,11 +52,11 @@ class Country extends Model implements HasMedia
     {
         $this->addMedia($file)
             ->usingName(str($this->name)->slug())
-            ->toMediaCollection('flag');
+            ->toMediaCollection('thumb');
     }
     function getFlagUrl()
     {
-        return $this->getFirstMedia('flag')?->getUrl('flag');
+        return $this->getFirstMedia('flag')?->getUrl('thumb');
     }
 
     function getFlagThumbUrl()

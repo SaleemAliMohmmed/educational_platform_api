@@ -61,11 +61,11 @@ class Department extends Model implements HasMedia
     {
         $this->addMedia($file)
             ->usingName(str($this->department_name)->slug())
-            ->toMediaCollection('dept');
+            ->toMediaCollection('thumb');
     }
     function getDeptUrl()
     {
-        return $this->getFirstMedia('dept')?->getUrl('dept');
+        return $this->getFirstMedia('dept')?->getUrl('thumb');
     }
 
     function getDeptThumbUrl()
