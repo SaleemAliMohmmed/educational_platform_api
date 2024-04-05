@@ -46,14 +46,14 @@ class CountryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|unique:countries,name',
-            'image_url' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            // 'image_url' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ], [
             'name.required' => 'الاسم مطلوب.',
             'name.string' => 'يجب أن يكون الاسم نصًا.',
             'name.unique' => 'الاسم موجود بالفعل.',
-            'image_url.image' => 'يجب أن يكون الملف من نوع صورة.',
-            'image_url.mimes' => 'يجب أن يكون الملف من نوع JPEG أو PNG أو JPG أو GIF.',
-            'image_url.max' => 'حجم الملف يجب أن لا يتجاوز 2048 كيلوبايت.',
+            // 'image_url.image' => 'يجب أن يكون الملف من نوع صورة.',
+            // 'image_url.mimes' => 'يجب أن يكون الملف من نوع JPEG أو PNG أو JPG أو GIF.',
+            // 'image_url.max' => 'حجم الملف يجب أن لا يتجاوز 2048 كيلوبايت.',
         ]);
 
 
