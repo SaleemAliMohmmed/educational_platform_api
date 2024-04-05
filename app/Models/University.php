@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -62,13 +63,27 @@ class University extends Model implements HasMedia
     }
     public function setLogo($file)
     {
-        $this->addMedia($file)
-            ->usingName(str($this->university_name)->slug())
-            ->toMediaCollection('thumb');
+        $media = $this->addMedia($file)
+        ->usingName(Str::slug($this->university_name)) // Assuming $this->university_name is the name of the model attribute holding the university name
+        ->toMediaCollection('thumb');
+        // $this->addMedia($file)
+        //     ->usingName(str($this->university_name)->slug())
+        //     ->toMediaCollection('thumb');
     }
+    
     function getLogoUrl()
     {
-        return $this->getFirstMedia('logo')?->getUrl('thumb');
+        $media = $this->getFirstMedia('thumb');
+
+        // Check if media exists
+        if ($media) {
+            // Return the URL of the media
+            return $media->getUrl();
+        } else {
+            // Return a default URL or null if no media found
+            return null;
+        }
+        // return $this->getFirstMedia('thumb')?->getUrl('thumb');
     }
 
     function getLogoThumbUrl()

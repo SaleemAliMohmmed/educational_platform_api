@@ -65,7 +65,18 @@ class Department extends Model implements HasMedia
     }
     function getDeptUrl()
     {
-        return $this->getFirstMedia('dept')?->getUrl('thumb');
+
+        $media = $this->getFirstMedia('thumb');
+
+        // Check if media exists
+        if ($media) {
+            // Return the URL of the media
+            return $media->getUrl();
+        } else {
+            // Return a default URL or null if no media found
+            return null;
+        }
+        // return $this->getFirstMedia('thumb')?->getUrl('thumb');
     }
 
     function getDeptThumbUrl()

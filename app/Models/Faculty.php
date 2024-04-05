@@ -66,7 +66,18 @@ class Faculty extends Model implements HasMedia
     }
     function getFacultyUrl()
     {
-        return $this->getFirstMedia('faculty')?->getUrl('thumb');
+
+        $media = $this->getFirstMedia('thumb');
+
+        // Check if media exists
+        if ($media) {
+            // Return the URL of the media
+            return $media->getUrl();
+        } else {
+            // Return a default URL or null if no media found
+            return null;
+        }
+        // return $this->getFirstMedia('thumb')?->getUrl('thumb');
     }
 
     function getFacultyThumbUrl()

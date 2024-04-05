@@ -69,7 +69,18 @@ class Course extends Model implements HasMedia
     }
     function getCourUrl()
     {
-        return $this->getFirstMedia('cour')?->getUrl('thumb');
+
+        $media = $this->getFirstMedia('thumb');
+
+        // Check if media exists
+        if ($media) {
+            // Return the URL of the media
+            return $media->getUrl();
+        } else {
+            // Return a default URL or null if no media found
+            return null;
+        }
+        // return $this->getFirstMedia('thumb')?->getUrl('thumb');
     }
 
     function getCourThumbUrl()

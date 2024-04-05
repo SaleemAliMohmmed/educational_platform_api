@@ -56,7 +56,7 @@ class Country extends Model implements HasMedia
     }
     function getFlagUrl()
     {
-        return $this->getFirstMedia('flag')?->getUrl('thumb');
+        
     }
 
     function getFlagThumbUrl()
