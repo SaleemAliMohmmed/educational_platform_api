@@ -26,7 +26,7 @@ class UniversityController extends Controller
                 'city' => $university->city,
                 'foundation_date' => $university->foundation_date,
                 'website' => $university->website,
-                'logo_url' => $university->getLogoUrl(), // Get logo URL
+                'image_url' => $university->getLogoUrl(), // Get logo URL
             ];
         }
 
@@ -40,26 +40,28 @@ class UniversityController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'faculty_name' => 'required|string',
-            'university_id' => 'required|integer',
-            'dean_name' => 'required|string',
-            'year_established' => 'required|date',
-            'contact_email' => 'required|email',
-            'image' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'university_name' => 'required|string',
+            'country_id' => 'required|string',
+            'city' => 'required|date',
+            'foundation_date' => 'required|email',
+            'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
-            'faculty_name.required' => 'اسم الكلية مطلوب.',
-            'faculty_name.string' => 'يجب أن يكون اسم الكلية نصًا.',
-            'university_id.required' => 'معرف الجامعة مطلوب.',
-            'university_id.integer' => 'يجب أن يكون معرف الجامعة عددًا صحيحًا.',
-            'dean_name.required' => 'اسم العميد مطلوب.',
-            'dean_name.string' => 'يجب أن يكون اسم العميد نصًا.',
-            'year_established.required' => 'تاريخ التأسيس مطلوب.',
-            'year_established.date' => 'يجب أن يكون تاريخ التأسيس تاريخًا صالحًا.',
-            'contact_email.required' => 'البريد الإلكتروني مطلوب.',
-            'contact_email.email' => 'يجب أن يكون البريد الإلكتروني صالحًا.',
-            'image.image' => 'يجب أن يكون الملف صورة.',
-            'image.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
-        ]);
+    'university_name.required' => 'اسم الجامعة مطلوب.',
+    'university_name.string' => 'يجب أن يكون اسم الجامعة سلسلة نصية.',
+
+    
+    'country_id.required' => 'معرف البلد مطلوب.',
+    'country_id.string' => 'يجب أن يكون معرف البلد سلسلة نصية.',
+
+    'city.required' => 'حقل المدينة مطلوب.',
+    'city.date' => 'يجب أن يكون حقل المدينة تاريخًا صحيحًا.',
+
+    'foundation_date.required' => 'تاريخ التأسيس مطلوب.',
+    'foundation_date.email' => 'يجب أن يكون تاريخ التأسيس بتنسيق بريد إلكتروني صحيح.',
+
+            'image_url.image' => 'يجب أن يكون الموقع عبارة عن ملف صورة.',
+            'image_url.max' => 'يجب ألا يتجاوز حجم الصورة على الموقع 2 ميغابايت.', // Adjust the max file size as needed
+]);
 
 
         // Create a new university instance
@@ -68,12 +70,12 @@ class UniversityController extends Controller
             'country_id' => $request->country_id,
             'city' => $request->city,
             'foundation_date' => $request->foundation_date,
-            'website' => $request->website,
+            'website' => $request->image_url,
         ]);
 
         // Handle logo upload
-        if ($request->hasFile('logo')) {
-            $logoFile = $request->file('logo');
+        if ($request->hasFile('image_url')) {
+            $logoFile = $request->file('image_url');
             $university->clearMediaCollection('logo'); // Clear existing media (if any)
             $university->setLogo($logoFile);
         }
@@ -91,7 +93,7 @@ class UniversityController extends Controller
         $universityData = [
             'university_name' => $university,
             'country_id' => $university->country_id,
-            'logo_url' => $university->getLogoUrl(),
+            'image_url' => $university->getLogoUrl(),
         ];
         return response()->json($universityData, 200);
     }
@@ -107,7 +109,7 @@ class UniversityController extends Controller
             'city' => 'nullable|string',
             'foundation_date' => 'nullable|date',
             'website' => 'nullable|string',
-            'logo' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
             'university_name.required' => 'اسم الجامعة مطلوب.',
             'university_name.string' => 'يجب أن يكون اسم الجامعة نصًا.',
@@ -117,8 +119,8 @@ class UniversityController extends Controller
             'city.string' => 'يجب أن يكون اسم المدينة نصًا.',
             'foundation_date.date' => 'يجب أن يكون تاريخ التأسيس تاريخًا صالحًا.',
             'website.string' => 'يجب أن يكون موقع الويب نصًا.',
-            'logo.image' => 'يجب أن يكون الملف صورة.',
-            'logo.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف صورة.',
+            'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
 
@@ -128,8 +130,8 @@ class UniversityController extends Controller
         $university->update($validator->validated());
 
         // Handle logo update
-        if ($request->hasFile('logo')) {
-            $logoFile = $request->file('logo');
+        if ($request->hasFile('image_url')) {
+            $logoFile = $request->file('image_url');
             $university->clearMediaCollection('logo'); // Clear existing logo
             $university->setLogo($logoFile);
         }

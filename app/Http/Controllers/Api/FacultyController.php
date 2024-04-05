@@ -34,13 +34,13 @@ class FacultyController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $request->validate([
             'faculty_name' => 'required|string',
             'university_id' => 'required|integer',
             'dean_name' => 'nullable|string',
             'year_established' => 'nullable|date',
             'contact_email' => 'nullable|email',
-            'image' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
             'faculty_name.required' => 'اسم الكلية مطلوب.',
             'faculty_name.string' => 'يجب أن يكون اسم الكلية نصًا.',
@@ -49,19 +49,16 @@ class FacultyController extends Controller
             'dean_name.string' => 'يجب أن يكون اسم العميد نصًا.',
             'year_established.date' => 'يجب أن يكون تاريخ التأسيس تاريخًا صالحًا.',
             'contact_email.email' => 'يجب أن يكون البريد الإلكتروني صالحًا.',
-            'image.image' => 'يجب أن يكون الملف صورة.',
-            'image.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف صورة.',
+            'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
 
-        if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 400);
-        }
 
         $faculty = Faculty::create($request->all());
 
-        if ($request->hasFile('image')) {
-            $faculty->setFaculty($request->file('image'));
+        if ($request->hasFile('image_url')) {
+            $faculty->setFaculty($request->file('image_url'));
         }
 
         return response()->json(['faculty' => $faculty], 201);
@@ -83,12 +80,12 @@ class FacultyController extends Controller
     {
         $faculty = Faculty::findOrFail($id);
 
-        $validator = Validator::make($request->all(), [
+        $request->validate([
             'faculty_name' => 'required|string',
             'university_id' => 'required|integer',
             'year_established' => 'sometimes|date',
             'contact_email' => 'sometimes|email',
-            'image' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
             'faculty_name.required' => 'اسم الكلية مطلوب.',
             'faculty_name.string' => 'يجب أن يكون اسم الكلية نصًا.',
@@ -96,18 +93,18 @@ class FacultyController extends Controller
             'university_id.integer' => 'يجب أن يكون معرف الجامعة عددًا صحيحًا.',
             'year_established.date' => 'يجب أن يكون تاريخ التأسيس تاريخًا صالحًا.',
             'contact_email.email' => 'يجب أن يكون البريد الإلكتروني صالحًا.',
-            'image.image' => 'يجب أن يكون الملف صورة.',
-            'image.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف صورة.',
+            'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
 
       
 
-        $faculty->update($validator->validated());
+        $faculty->update($request->all());
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('image_url')) {
             $faculty->clearMediaCollection('faculty');
-            $faculty->setImage($request->file('image'));
+            $faculty->setImage($request->file('image_url'));
         }
 
         return response()->json(['faculty' => $faculty, 'image_url' => $faculty->getFacultyUrl()], 200);

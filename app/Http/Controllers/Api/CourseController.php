@@ -66,8 +66,10 @@ class CourseController extends Controller
 
         $course = Course::create($request->all());
 
-        if ($request->hasFile('cour')) {
-            $course->setCour($request->file('cour'));
+        if ($request->hasFile('image_url')) {
+            $file = $request->file('image_url');
+            $course->setCour($file); // Add new media
+            // Log::info('New flag URL: ' . $country->getFlagUrl('flag'));
         }
 
         return response()->json(['course' => $course], 201);
@@ -81,7 +83,7 @@ class CourseController extends Controller
         $course = Course::findOrFail($id);
 
         return response()->json(['course' => $course,
-            'department_id' => $course->department_id,'image_url' => $course->getCourUrl()], 200);
+            'department_id' => $course->department_id, 'image_url' => $course->getCourUrl()], 200);
     }
 
     /**
@@ -97,7 +99,7 @@ class CourseController extends Controller
             'instructor_name' => 'sometimes|string',
             'credits' => 'sometimes|integer',
             'syllabus' => 'nullable|string',
-            'cour' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
+            'image_url' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
             'paid' => 'sometimes|boolean',
             'price' => ' required_if:paid,1|numeric',
         ], [
@@ -106,16 +108,16 @@ class CourseController extends Controller
             'instructor_name.string' => 'يجب أن يكون اسم المدرب نصًا.',
             'credits.integer' => 'يجب أن يكون عدد الساعات عددًا صحيحًا.',
             'syllabus.string' => 'يجب أن يكون المنهج نصًا.',
-            'cour.image' => 'يجب أن يكون الملف صورة.',
-            'cour.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف صورة.',
+            'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
 
         $course->update($request->all());
 
-        if ($request->hasFile('cour')) {
+        if ($request->hasFile('image_url')) {
             $course->clearMediaCollection('cour');
-            $course->setCour($request->file('cour'));
+            $course->setCour($request->file('image_url'));
         }
 
         return response()->json(['course' => $course], 200);

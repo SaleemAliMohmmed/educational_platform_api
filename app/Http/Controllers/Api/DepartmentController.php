@@ -30,21 +30,21 @@ class DepartmentController extends Controller
             'department_name' => 'required|string',
             'faculty_id' => 'required|integer',
             'description' => 'nullable|string',
-            'dept' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
+            'image_url' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
         ], [
             'department_name.required' => 'اسم القسم مطلوب.',
             'department_name.string' => 'يجب أن يكون اسم القسم نصًا.',
             'faculty_id.required' => 'معرف الكلية مطلوب.',
             'faculty_id.integer' => 'يجب أن يكون معرف الكلية عددًا صحيحًا.',
             'description.string' => 'يجب أن تكون الوصف نصًا.',
-            'dept.image' => 'يجب أن يكون الملف صورة.',
-            'dept.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف صورة.',
+            'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
         $department = Department::create($request->all());
 
-        if ($request->hasFile('dept')) {
-            $department->setDept($request->file('dept'));
+        if ($request->hasFile('image_url')) {
+            $department->setDept($request->file('image_url'));
         }
 
         return response()->json(['department' => $department], 201);
@@ -68,23 +68,23 @@ class DepartmentController extends Controller
             'department_name' => 'required|string',
             'faculty_id' => 'required|integer',
             'description' => 'nullable|string',
-            'dept' => 'nullable|image|max:2048', // Adjust the max file size as needed
+            'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
             'department_name.required' => 'اسم القسم مطلوب.',
             'department_name.string' => 'يجب أن يكون اسم القسم نصًا.',
             'faculty_id.required' => 'معرف الكلية مطلوب.',
             'faculty_id.integer' => 'يجب أن يكون معرف الكلية عددًا صحيحًا.',
             'description.string' => 'يجب أن يكون الوصف نصًا.',
-            'dept.image' => 'يجب أن يكون الملف صورة.',
-            'dept.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف صورة.',
+            'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
         $department = Department::findOrFail($id);
         $department->update($request->all());
 
-        if ($request->hasFile('dept')) {
+        if ($request->hasFile('image_url')) {
             $department->clearMediaCollection('dept');
-            $department->setDept($request->file('dept'));
+            $department->setDept($request->file('image_url'));
         }
 
         return response()->json(['department' => $department], 200);

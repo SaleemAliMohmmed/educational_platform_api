@@ -25,7 +25,7 @@ class CountryController extends Controller
             return [
                 'id' => $country->id,
                 'name' => $country->name,
-                'flag_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
+                'image_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
             ];
         });
 
@@ -43,22 +43,22 @@ class CountryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|unique:countries,name',
-            'flag' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_url' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ], [
             'name.required' => 'الاسم مطلوب.',
             'name.string' => 'يجب أن يكون الاسم نصًا.',
             'name.unique' => 'الاسم موجود بالفعل.',
-            'flag.image' => 'يجب أن يكون الملف من نوع صورة.',
-            'flag.mimes' => 'يجب أن يكون الملف من نوع JPEG أو PNG أو JPG أو GIF.',
-            'flag.max' => 'حجم الملف يجب أن لا يتجاوز 2048 كيلوبايت.',
+            'image_url.image' => 'يجب أن يكون الملف من نوع صورة.',
+            'image_url.mimes' => 'يجب أن يكون الملف من نوع JPEG أو PNG أو JPG أو GIF.',
+            'image_url.max' => 'حجم الملف يجب أن لا يتجاوز 2048 كيلوبايت.',
         ]);
 
 
         $country = new Country;
         $country->name = $request->input('name');
 
-        if ($request->hasFile('flag')) {
-            $file = $request->file('flag');
+        if ($request->hasFile('image_url')) {
+            $file = $request->file('image_url');
             $country->clearMediaCollection('flag'); // Clear existing media (if any)
             $country->setFlag($file); // Add new media
             // Log::info('New flag URL: ' . $country->getFlagUrl('flag'));
@@ -85,7 +85,7 @@ class CountryController extends Controller
         $countryData = [
             'id' => $country->id,
             'name' => $country->name,
-            'flag_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
+            'image_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
             // Add other fields as needed
         ];
         return response()->json(['country' => $countryData], 200);
@@ -115,7 +115,7 @@ class CountryController extends Controller
         $updatedCountry = [
             'id' => $country->id,
             'name' => $country->name,
-            'flag_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
+            'image_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
         ];
         return response()->json($updatedCountry, 200);
     }
