@@ -41,8 +41,8 @@ class UniversityController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'university_name' => 'required|string',
-            'country_id' => 'required|string',
-            'city' => 'required|date',
+            'country_id' => 'required',
+            'city' => 'required|string',
             'foundation_date' => 'required|email',
             'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
@@ -51,10 +51,8 @@ class UniversityController extends Controller
 
     
     'country_id.required' => 'معرف البلد مطلوب.',
-    'country_id.string' => 'يجب أن يكون معرف البلد سلسلة نصية.',
 
     'city.required' => 'حقل المدينة مطلوب.',
-    'city.date' => 'يجب أن يكون حقل المدينة تاريخًا صحيحًا.',
 
     'foundation_date.required' => 'تاريخ التأسيس مطلوب.',
     'foundation_date.email' => 'يجب أن يكون تاريخ التأسيس بتنسيق بريد إلكتروني صحيح.',
