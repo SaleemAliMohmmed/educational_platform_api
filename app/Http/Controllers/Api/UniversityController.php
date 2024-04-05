@@ -70,7 +70,7 @@ class UniversityController extends Controller
             'country_id' => $request->country_id,
             'city' => $request->city,
             'foundation_date' => $request->foundation_date,
-            'website' => $request->image_url,
+            'website' => $request->website,
         ]);
 
         // Handle logo upload
@@ -103,6 +103,8 @@ class UniversityController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $university = University::findOrFail($id);
+
         $validator = Validator::make($request->all(), [
             'university_name' => 'required|string',
             'country_id' => 'required|integer|exists:countries,id',
@@ -124,10 +126,14 @@ class UniversityController extends Controller
         ]);
 
 
-        $university = University::findOrFail($id);
 
-        // Update university data
-        $university->update($validator->validated());
+        University::where('id', '=', $id)
+        ->when(
+            $request->hasAny(['university_name', 'country_id', 'city', 'foundation_date', 'website']),
+            function ($q) use ($request) {
+                $q->update($request->only(['university_name', 'country_id', 'city', 'foundation_date', 'website']));
+            }
+        );
 
         // Handle logo update
         if ($request->hasFile('image_url')) {
@@ -135,7 +141,15 @@ class UniversityController extends Controller
             $university->clearMediaCollection('logo'); // Clear existing logo
             $university->setLogo($logoFile);
         }
-
+        // $updatedUniversity = [
+        //     'id' => $university->id,
+        //     'university_name' => $request->university_name ?? $university->university_name,
+        //     'country_id' => $request->country_id ?? $university->country_id,
+        //     'city' => $request->city ?? $university->city,
+        //     'foundation_date' => $request->foundation_date ?? $university->foundation_date,
+        //     'website' => $request->website ?? $university->website,
+        //     'image_url' => $university->getImageUrl(), // Assuming you have implemented getImageUrl() method in your University model
+        // ];
         return response()->json(['message' => 'University updated successfully'], 200);
     }
 

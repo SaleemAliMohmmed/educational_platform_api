@@ -89,10 +89,9 @@ class CourseController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
         $course = Course::findOrFail($id);
-
         $request->validate([
             'course_name' => 'sometimes|string',
             'department_id' => 'sometimes|integer',
@@ -112,16 +111,35 @@ class CourseController extends Controller
             'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
 
-
-        $course->update($request->all());
+        Course::where('id', '=', $id)
+            ->when(
+                $request->hasAny(['course_name', 'department_id', 'instructor_name', 'credits', 'syllabus', 'image_url', 'paid', 'price']),
+                function ($q) use ($request) {
+                    $q->update($request->only(['course_name', 'department_id', 'instructor_name', 'credits', 'syllabus', 'paid', 'price']));
+                }
+            );
 
         if ($request->hasFile('image_url')) {
             $course->clearMediaCollection('cour');
             $course->setCour($request->file('image_url'));
         }
 
-        return response()->json(['course' => $course], 200);
+        // You can customize the response as needed
+        // $updatedCourse = [
+        //     'id' => $course->id,
+        //     'course_name' => $request->course_name ?? $course->course_name,
+        //     'department_id' => $request->department_id ?? $course->department_id,
+        //     'instructor_name' => $request->instructor_name ?? $course->instructor_name,
+        //     'credits' => $request->credits ?? $course->credits,
+        //     'syllabus' => $request->syllabus ?? $course->syllabus,
+        //     'image_url' => $course->getCourUrl(), // Assuming you have implemented getImageUrl() method in your Course model
+        //     'paid' => $request->paid ?? $course->paid,
+        //     'price' => $request->price ?? $course->price,
+        // ];
+
+        return response()->json(['message' => 'course updated successfully'], 200);
     }
+
 
     /**
      * Remove the specified resource from storage.

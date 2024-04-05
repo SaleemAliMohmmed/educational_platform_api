@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\Country;
+// use Illuminate\Http\Request;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+// use Illuminate\Support\Facades\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
 
 class CountryController extends Controller
 {
@@ -101,23 +104,25 @@ class CountryController extends Controller
     public function update(Request $request, $id)
     {
         $country = Country::findOrFail($id);
-
         $request->validate([
-            'name' => 'required|string|unique:countries,name',
+            'name' => 'sometimes|string',
         ], [
-            'name.required' => 'الاسم مطلوب.',
-            'name.string' => 'يجب أن يكون الاسم نصًا.',
-            'name.unique' => 'الاسم موجود بالفعل.',
+            'name.string' => 'يجب أن يكون اسم الدولة نصًا.',
         ]);
-
-            // return response()->json($request, 200);
-        $country->update($request->all());
-        $updatedCountry = [
-            'id' => $country->id,
-            'name' => $country->name,
-            'image_url' => $country->getFlagUrl(), // Assuming you have implemented getFlagUrl() method in your Country model
-        ];
-        return response()->json($updatedCountry, 200);
+        Country::where('id', '=', $id)
+            ->when(
+                $request->hasAny(['name']),
+                function ($q) use ($request) {
+                     $q->update($request->only(['name']));
+               
+                }
+            );
+        if ($request->hasFile('image_url')) {
+            $country->clearMediaCollection('faculty');
+            $country->setFlag($request->file('image_url'));
+        }
+        return response()->json(['message' => 'country updated successfully'], 200);
+        
     }
 
 
