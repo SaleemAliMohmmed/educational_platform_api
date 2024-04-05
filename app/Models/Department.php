@@ -60,7 +60,7 @@ class Department extends Model implements HasMedia
     public function setDept($file)
     {
         $this->addMedia($file)
-            ->usingName(str($this->name)->slug())
+            ->usingName(str($this->department_name)->slug())
             ->toMediaCollection('dept');
     }
     function getDeptUrl()

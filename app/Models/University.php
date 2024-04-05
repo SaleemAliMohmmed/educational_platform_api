@@ -63,7 +63,7 @@ class University extends Model implements HasMedia
     public function setLogo($file)
     {
         $this->addMedia($file)
-            ->usingName(str($this->name)->slug())
+            ->usingName(str($this->university_name)->slug())
             ->toMediaCollection('logo');
     }
     function getLogoUrl()

@@ -64,7 +64,7 @@ class Course extends Model implements HasMedia
     public function setCour($file)
     {
         $this->addMedia($file)
-            ->usingName(str($this->name)->slug())
+            ->usingName(str($this->course_name)->slug())
             ->toMediaCollection('cour');
     }
     function getCourUrl()
