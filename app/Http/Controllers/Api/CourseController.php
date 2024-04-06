@@ -47,7 +47,7 @@ class CourseController extends Controller
             'syllabus' => 'nullable|string',
             'cour' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
             'paid'=> 'required|boolean',
-            'price'=> ' required_if:paid,1|numeric',
+            'price'=> ' required_if:paid,1',
         ], [
             'course_name.required' => 'اسم الدورة مطلوب.',
             'course_name.string' => 'يجب أن يكون اسم الدورة نصًا.',
@@ -60,7 +60,6 @@ class CourseController extends Controller
             'cour.image' => 'يجب أن يكون الملف صورة.',
             'cour.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
             'price.required_if' => 'حقل السعر مطلوب عندما يتم الدفع.',
-            'price.numeric' => 'يجب أن يكون السعر عددًا.',
         ]);
 
 
@@ -100,7 +99,7 @@ class CourseController extends Controller
             'syllabus' => 'nullable|string',
             'image_url' => 'nullable|image|max:2048', // يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت
             'paid' => 'sometimes|boolean',
-            'price' => ' required_if:paid,1|numeric',
+            'price' => ' required_if:paid,1',
         ], [
             'course_name.string' => 'يجب أن يكون اسم الدورة نصًا.',
             'department_id.integer' => 'يجب أن يكون معرف القسم عددًا صحيحًا.',
