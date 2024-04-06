@@ -65,12 +65,12 @@ class Course extends Model implements HasMedia
     {
         $this->addMedia($file)
             ->usingName(str($this->course_name)->slug())
-            ->toMediaCollection('thumb');
+            ->toMediaCollection('cour');
     }
     function getCourUrl()
     {
 
-        $media = $this->getFirstMedia('thumb');
+        $media = $this->getFirstMedia('cour');
 
         // Check if media exists
         if ($media) {

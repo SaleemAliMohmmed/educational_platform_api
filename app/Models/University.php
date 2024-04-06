@@ -65,7 +65,7 @@ class University extends Model implements HasMedia
     {
         $media = $this->addMedia($file)
         ->usingName(Str::slug($this->university_name)) // Assuming $this->university_name is the name of the model attribute holding the university name
-        ->toMediaCollection('thumb');
+        ->toMediaCollection('logo');
         // $this->addMedia($file)
         //     ->usingName(str($this->university_name)->slug())
         //     ->toMediaCollection('thumb');
@@ -73,7 +73,7 @@ class University extends Model implements HasMedia
     
     function getLogoUrl()
     {
-        $media = $this->getFirstMedia('thumb');
+        $media = $this->getFirstMedia('logo');
 
         // Check if media exists
         if ($media) {
