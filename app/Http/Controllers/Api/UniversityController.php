@@ -106,16 +106,14 @@ class UniversityController extends Controller
         $university = University::findOrFail($id);
 
         $validator = Validator::make($request->all(), [
-            'university_name' => 'required|string',
-            'country_id' => 'required|integer|exists:countries,id',
+            'university_name' => 'sometimes|string',
+            'country_id' => 'sometimes|integer|exists:countries,id',
             'city' => 'nullable|string',
             'foundation_date' => 'nullable|date',
             'website' => 'nullable|string',
             'image_url' => 'nullable|image|max:2048', // Adjust the max file size as needed
         ], [
-            'university_name.required' => 'اسم الجامعة مطلوب.',
             'university_name.string' => 'يجب أن يكون اسم الجامعة نصًا.',
-            'country_id.required' => 'معرف الدولة مطلوب.',
             'country_id.integer' => 'يجب أن يكون معرف الدولة عددًا صحيحًا.',
             'country_id.exists' => 'معرف الدولة غير صالح.',
             'city.string' => 'يجب أن يكون اسم المدينة نصًا.',
@@ -124,7 +122,6 @@ class UniversityController extends Controller
             'image_url.image' => 'يجب أن يكون الملف صورة.',
             'image_url.max' => 'يجب أن يكون حجم الملف صورة أقل من 2048 كيلوبايت.',
         ]);
-
 
 
         University::where('id', '=', $id)
@@ -141,15 +138,7 @@ class UniversityController extends Controller
             $university->clearMediaCollection('logo'); // Clear existing logo
             $university->setLogo($logoFile);
         }
-        // $updatedUniversity = [
-        //     'id' => $university->id,
-        //     'university_name' => $request->university_name ?? $university->university_name,
-        //     'country_id' => $request->country_id ?? $university->country_id,
-        //     'city' => $request->city ?? $university->city,
-        //     'foundation_date' => $request->foundation_date ?? $university->foundation_date,
-        //     'website' => $request->website ?? $university->website,
-        //     'image_url' => $university->getImageUrl(), // Assuming you have implemented getImageUrl() method in your University model
-        // ];
+     
         return response()->json(['message' => 'University updated successfully'], 200);
     }
 
