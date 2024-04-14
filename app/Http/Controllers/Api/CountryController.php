@@ -24,6 +24,7 @@ class CountryController extends Controller
     
     public function index()
     {
+        //return auth()->user();
         $countries = Country::all()->map(function ($country) {
             return [
                 'id' => $country->id,
@@ -44,6 +45,7 @@ class CountryController extends Controller
    
     public function store(Request $request)
     {
+        
         $request->validate([
             'name' => 'required|string|unique:countries,name',
             // 'image_url' => 'image|mimes:jpeg,png,jpg,gif|max:2048',

@@ -25,14 +25,31 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 // Public routes
 Route::middleware('auth:sanctum')->group(function () {
-    // Authenticated users only
 
+    Route::post('logout', [AuthController::class, 'logout']);
 });
-Route::apiResource('countries', CountryController::class);
-Route::apiResource('universities', UniversityController::class);
-Route::apiResource('faculties', FacultyController::class);
-Route::apiResource('departments', DepartmentController::class);
-Route::apiResource('courses', CourseController::class);
+// Group routes with 'auth:sanctum' and 'isAdmin' middleware
+Route::get('countries', [CountryController::class, 'index']);
+Route::get('universities', [UniversityController::class, 'index']);
+Route::get('faculties', [FacultyController::class, 'index']);
+Route::get('departments', [DepartmentController::class, 'index']);
+Route::get('courses', [CourseController::class, 'index']);
+
+Route::middleware(['auth:sanctum', 'isAdmin'])->group(function () {
+    // Route for countries controller
+    Route::apiResource('countries', CountryController::class)->except('index');
+
+    // Route for universities controller
+    Route::apiResource('universities', UniversityController::class)->except('index');
+
+    // Route for faculties controller
+    Route::apiResource('faculties', FacultyController::class)->except('index');
+
+    // Route for departments controller
+    Route::apiResource('departments', DepartmentController::class)->except('index');
+
+    // Route for courses controller
+    Route::apiResource('courses', CourseController::class)->except('index');
+});
 Route::post('login', [AuthController::class,'login']);
 Route::post('register', [AuthController::class, 'register']);
-Route::post('logout', [AuthController::class, 'logout']);
