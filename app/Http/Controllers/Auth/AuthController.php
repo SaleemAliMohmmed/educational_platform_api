@@ -66,7 +66,9 @@ class AuthController extends Controller
             ], 422);
         }
       
-      $user=User::create(array_merge($request->except('token'),['password'=>bcrypt($request->password)]));
+      // Only persist validated fields so clients cannot set privileged columns such as `admin`.
+      $data = $validator->validated();
+      $user = User::create(array_merge($data, ['password' => bcrypt($data['password'])]));
       $token=$user->createToken('main', ['*'], now()->addDay())->plainTextToken;
       
       return response([

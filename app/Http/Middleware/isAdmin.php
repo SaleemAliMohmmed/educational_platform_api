@@ -16,10 +16,7 @@ class isAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(auth()->check())
-        {
-            abort_unless(!auth()->user()->admin != "1", 403, "you don't have permissions");
-        }
+        abort_unless($request->user()?->isAdmin(), 403, "you don't have permissions");
         return $next($request);
         
     }

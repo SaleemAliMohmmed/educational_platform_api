@@ -22,7 +22,6 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
-        'admin',
     ];
 
     /**
@@ -43,4 +42,12 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * Admin rights are never mass-assignable; grant them with `php artisan user:make-admin`.
+     */
+    public function isAdmin(): bool
+    {
+        return (string) $this->admin === '1';
+    }
 }
